@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">এস কে তাসিম গ্রাফিক্স</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070c;
+      --card: rgba(18, 19, 30, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f5f6fa;
+      --muted: #a3a8be;
+      --c1: #ffd54f;
+      --c2: #00f5d4;
+      --c3: #ff2a85;
+      --anim-speed: 7s;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--c1) 14%, transparent), transparent 40%),
+        radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--c2) 12%, transparent), transparent 40%),
+        radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--c3) 12%, transparent), transparent 45%);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 18px 60px; }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 26px 16px 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 32px color-mix(in srgb, var(--c1) 28%, transparent);
+    }
+
+    .logo-wrap.rgb-anim {
+      background-size: 260% 260%;
+      animation: rgbShift var(--anim-speed) ease infinite;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 23px;
+      background: #0d0e17;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--c1);
+    }
+
+    .logo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .brand-title {
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c1));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-title.rgb-anim {
+      background-size: 280% auto;
+      animation: rgbShift var(--anim-speed) linear infinite;
+    }
+
+    .brand-subtitle { color: var(--muted); font-size: 15px; max-width: 620px; }
+
+    @keyframes rgbShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15, 16, 26, 0.9);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--c2); }
+
+    .categories { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .cat-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(20, 22, 36, 0.8);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      border-color: var(--c1);
+      background: color-mix(in srgb, var(--c1) 18%, transparent);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: var(--c2); }
+
+    /* ছবির আসল রেশিও অনুযায়ী বর্ডার ও ফ্রেম */
+    .card-thumb {
+      width: 100%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+      overflow: hidden;
+    }
+
+    .card-thumb-inner {
+      width: 100%;
+      height: 100%;
+      background: #0d0e16;
+      overflow: hidden;
+    }
+
+    .card-thumb-inner img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+
+    .badge {
+      align-self: flex-start;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--c2) 16%, transparent);
+      color: var(--c2);
+      border: 1px solid color-mix(in srgb, var(--c2) 35%, transparent);
+    }
+
+    .card-text { color: var(--text); font-size: 15px; line-height: 1.5; word-break: break-word; }
+
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .contact-link {
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .modal.open { display: grid; }
+
+    .modal-box {
+      max-width: 820px;
+      width: 100%;
+      background: #10111b;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-box img { width: 100%; max-height: 68vh; object-fit: contain; border-radius: 12px; background: #07070c; }
+
+    .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      color: #07070c;
+      background: var(--c1);
+    }
+
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="headerSection">
+      <div class="logo-wrap" id="logoWrap">
+        <div class="logo-inner" id="logoInner">SK</div>
+      </div>
+      <h1 class="brand-title" id="brandTitle">এস কে তাসিম গ্রাফিক্স</h1>
+      <p class="brand-subtitle" id="brandSubtitle"></p>
+    </header>
+
+    <section class="controls" id="controlsSection">
+      <input type="search" id="searchInput" class="search-box hidden" placeholder="ডিজাইন খুঁজুন..." />
+      <div class="categories hidden" id="categoryList"></div>
+    </section>
+
+    <main>
+      <div class="grid" id="designsGrid"></div>
+      <div class="empty-state hidden" id="emptyState">শীঘ্রই নতুন ডিজাইন যুক্ত করা হবে...</div>
+    </main>
+
+    <footer id="footerSection">
+      <div id="footerText">এস কে তাসিম গ্রাফিক্স</div>
+      <div class="contact-links" id="contactLinks"></div>
+    </footer>
+  </div>
+
+  <div class="modal" id="lightboxModal">
+    <div class="modal-box">
+      <img id="lightboxImg" src="" alt="Design Preview" />
+      <div class="modal-actions">
+        <p id="lightboxNote" class="card-text"></p>
+        <div style="display:flex; gap:10px;">
+          <a id="downloadBtn" class="btn" download="sk-tasim-design.png">ডাউনলোড</a>
+          <button type="button" class="btn btn-ghost" id="closeModalBtn">বন্ধ করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getFirestore, doc, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAMBJGG-GMHLn-rVWvfJurBfs2Iuo6Co3I",
+      authDomain: "sk-tasim-graphics.firebaseapp.com",
+      projectId: "sk-tasim-graphics",
+      storageBucket: "sk-tasim-graphics.firebasestorage.app",
+      messagingSenderId: "179969508947",
+      appId: "1:179969508947:web:cb84fbba2e526a475868a6",
+      measurementId: "G-F09J9ZQ3YZ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let allDesigns = [];
+    let activeCategory = "ALL";
+    let searchTerm = "";
+    let currentSettings = {};
+
+    const root = document.documentElement;
+    const brandTitle = document.getElementById("brandTitle");
+    const brandSubtitle = document.getElementById("brandSubtitle");
+    const logoWrap = document.getElementById("logoWrap");
+    const logoInner = document.getElementById("logoInner");
+    const searchInput = document.getElementById("searchInput");
+    const categoryList = document.getElementById("categoryList");
+    const designsGrid = document.getElementById("designsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const headerSection = document.getElementById("headerSection");
+    const footerSection = document.getElementById("footerSection");
+    const footerText = document.getElementById("footerText");
+    const contactLinks = document.getElementById("contactLinks");
+
+    function applySettings(s = {}) {
+      currentSettings = s;
+      const name = s.siteName || "এস কে তাসিম গ্রাফিক্স";
+      document.getElementById("pageTitle").textContent = name;
+      brandTitle.textContent = name;
+      brandSubtitle.textContent = s.subtitle || "";
+      brandSubtitle.classList.toggle("hidden", !s.subtitle);
+      footerText.textContent = s.footerText || name;
+
+      root.style.setProperty("--c1", s.color1 || "#ffd54f");
+      root.style.setProperty("--c2", s.color2 || "#00f5d4");
+      root.style.setProperty("--c3", s.color3 || "#ff2a85");
+      root.style.setProperty("--anim-speed", (s.animSpeed || 7) + "s");
+
+      const animOn = s.animationEnabled !== false;
+      brandTitle.classList.toggle("rgb-anim", animOn);
+      logoWrap.classList.toggle("rgb-anim", animOn);
+
+      if (s.logoUrl) {
+        logoInner.innerHTML = `<img src="${s.logoUrl}" alt="Logo" />`;
+      } else {
+        logoInner.textContent = s.logoText || "SK";
+      }
+
+      headerSection.classList.toggle("hidden", s.showHeader === false);
+      searchInput.classList.toggle("hidden", s.showSearch === false);
+      footerSection.classList.toggle("hidden", s.showFooter === false);
+
+      const links = [];
+      if (s.whatsapp) links.push({ label: "WhatsApp", href: s.whatsapp });
+      if (s.telegram) links.push({ label: "Telegram", href: s.telegram });
+      if (s.facebook) links.push({ label: "Facebook", href: s.facebook });
+      contactLinks.innerHTML = links.map(l => `<a class="contact-link" target="_blank" rel="noopener" href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a>`).join("");
+
+      renderCategories(s.categories || []);
+      renderDesigns();
+    }
+
+    function renderCategories(categories) {
+      const showCats = currentSettings.showCategories !== false && categories.length > 0;
+      categoryList.classList.toggle("hidden", !showCats);
+      if (!showCats) return;
+
+      const pills = [`<button class="cat-btn ${activeCategory === "ALL" ? "active" : ""}" data-cat="ALL">সব</button>`];
+      categories.forEach(cat => {
+        pills.push(`<button class="cat-btn ${activeCategory === cat ? "active" : ""}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`);
+      });
+      categoryList.innerHTML = pills.join("");
+      categoryList.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories(currentSettings.categories || []);
+          renderDesigns();
+        });
+      });
+    }
+
+    function renderDesigns() {
+      const filtered = allDesigns.filter(item => {
+        const matchCat = activeCategory === "ALL" || item.category === activeCategory;
+        const q = searchTerm.trim().toLowerCase();
+        const matchText = !q || (item.note || "").toLowerCase().includes(q) || (item.category || "").toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        designsGrid.innerHTML = "";
+        emptyState.textContent = currentSettings.emptyText || "শীঘ্রই নতুন ডিজাইন যুক্ত করা হবে...";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      designsGrid.innerHTML = filtered.map(item => {
+        const ratioAttr = (item.width && item.height) ? `style="aspect-ratio:${item.width}/${item.height};"` : `style="aspect-ratio:4/3;"`;
+        return `
+          <article class="card" data-id="${item.id}">
+            <div class="card-thumb" ${ratioAttr}><div class="card-thumb-inner"><img src="${item.imageUrl}" alt="Design" loading="lazy" /></div></div>
+            <div class="card-body">
+              ${item.category ? `<span class="badge">${escapeHtml(item.category)}</span>` : ""}
+              ${item.note ? `<p class="card-text">${escapeHtml(item.note)}</p>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      designsGrid.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => {
+          const item = allDesigns.find(d => d.id === card.dataset.id);
+          if (!item) return;
+          document.getElementById("lightboxImg").src = item.imageUrl;
+          document.getElementById("lightboxNote").textContent = item.note || "";
+          const dl = document.getElementById("downloadBtn");
+          dl.href = item.imageUrl;
+          document.getElementById("lightboxModal").classList.add("open");
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    searchInput.addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderDesigns();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("lightboxModal").classList.remove("open");
+    });
+
+    onSnapshot(doc(db, "siteConfig", "main"), snap => {
+      applySettings(snap.exists() ? snap.data() : {});
+    });
+
+    const qDesigns = query(collection(db, "designs"), orderBy("createdAt", "desc"));
+    onSnapshot(qDesigns, snap => {
+      allDesigns = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderDesigns();
+    });
+  </script>
+</body>
+</html>
